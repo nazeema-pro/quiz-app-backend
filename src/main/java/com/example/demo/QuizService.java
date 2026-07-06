@@ -27,8 +27,13 @@ public class QuizService {
     }
 
     //get questions by ID
+//    public Question getQuestionById(int id) {
+//        return questionRepository.findById(id).get();
+//    }
+
     public Question getQuestionById(int id) {
-        return questionRepository.findById(id).get();
+        return questionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Question not found with id: " + id));
     }
 
     //delete
